@@ -161,7 +161,7 @@ export default function VestoraHome() {
                 Encuentra el lugar donde comienza tu próxima historia
               </h1>
               <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-300 sm:text-base">
-                Casas nuevas, usadas, remodeladas, departamentos y terrenos en las mejores zonas de Ciudad Juárez.
+                Casas nuevas, usadas, remodeladas, departamentos, terrenos y locales comerciales en las mejores zonas de Ciudad Juárez.
               </p>
 
               {/* Buscador Avanzado */}
@@ -172,14 +172,17 @@ export default function VestoraHome() {
                     value={filtroTipo}
                     onChange={(e) => {
                       setFiltroTipo(e.target.value);
-                      if (e.target.value === 'Terreno') setFiltroCondicion('Todas');
+                      if (e.target.value === 'Terreno' || e.target.value === 'Local') {
+                        setFiltroCondicion('Todas');
+                      }
                     }}
                     className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-sm font-medium"
                   >
-                    <option value="Todos">Todos (Casas, Deptos, Terrenos)</option>
+                    <option value="Todos">Todos (Casas, Deptos, Terrenos, Locales)</option>
                     <option value="Casa">Casas</option>
                     <option value="Departamento">Departamentos</option>
                     <option value="Terreno">Terrenos</option>
+                    <option value="Local">Locales Comerciales</option>
                   </select>
                 </div>
 
@@ -187,7 +190,7 @@ export default function VestoraHome() {
                   <label className="text-xs font-bold text-slate-500">Condición</label>
                   <select
                     value={filtroCondicion}
-                    disabled={filtroTipo === 'Terreno'}
+                    disabled={filtroTipo === 'Terreno' || filtroTipo === 'Local'}
                     onChange={(e) => setFiltroCondicion(e.target.value)}
                     className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-sm font-medium disabled:opacity-50"
                   >
@@ -249,12 +252,12 @@ export default function VestoraHome() {
               </div>
 
               <div className="flex flex-wrap gap-2">
-                {['Todos', 'Casa', 'Departamento', 'Terreno'].map((cat) => (
+                {['Todos', 'Casa', 'Departamento', 'Terreno', 'Local'].map((cat) => (
                   <button
                     key={cat}
                     onClick={() => {
                       setFiltroTipo(cat);
-                      if (cat === 'Terreno') setFiltroCondicion('Todas');
+                      if (cat === 'Terreno' || cat === 'Local') setFiltroCondicion('Todas');
                     }}
                     className={`rounded-full px-4 py-1.5 text-xs font-bold transition ${
                       filtroTipo === cat
@@ -262,7 +265,7 @@ export default function VestoraHome() {
                         : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-100'
                     }`}
                   >
-                    {cat === 'Todos' ? 'Todas' : `${cat}s`}
+                    {cat === 'Todos' ? 'Todas' : cat === 'Local' ? 'Locales' : `${cat}s`}
                   </button>
                 ))}
               </div>
@@ -325,6 +328,15 @@ export default function VestoraHome() {
                           <span className="flex items-center gap-1 font-medium">
                             <Maximize2 className="h-4 w-4 text-slate-400" /> Superficie: {prop.terrenoM2} m²
                           </span>
+                        ) : prop.tipo === 'Local' ? (
+                          <>
+                            <span className="flex items-center gap-1 font-medium">
+                              <Maximize2 className="h-4 w-4 text-slate-400" /> {prop.construccionM2 || prop.terrenoM2} m²
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <Bath className="h-4 w-4 text-slate-400" /> {prop.banos} Baños
+                            </span>
+                          </>
                         ) : (
                           <>
                             <span className="flex items-center gap-1">
