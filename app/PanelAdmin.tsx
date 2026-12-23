@@ -120,14 +120,14 @@ export default function PanelAdmin({
       id: `VJRZ-${Math.floor(200 + Math.random() * 700)}`,
       titulo,
       tipo,
-      condicion: tipo === 'Terreno' ? 'N/A' : condicion,
+      condicion: tipo === 'Terreno' || tipo === 'Local' ? 'N/A' : condicion,
       zona: zonaFinal,
       operacion,
       precioMXN: Number(precioMXN),
       estatus: 'Disponible',
       terrenoM2: Number(terrenoM2) || 200,
       construccionM2: tipo === 'Terreno' ? 0 : Number(construccionM2) || 0,
-      recamaras: tipo === 'Terreno' ? 0 : Number(recamaras) || 0,
+      recamaras: tipo === 'Terreno' || tipo === 'Local' ? 0 : Number(recamaras) || 0,
       banos: tipo === 'Terreno' ? 0 : Number(banos) || 0,
       imagen: imagenesPreview[0],
       imagenes: imagenesPreview,
@@ -221,7 +221,7 @@ export default function PanelAdmin({
             <input
               type="text"
               required
-              placeholder="Ej. Casa familiar en Arroyos del Paraíso"
+              placeholder="Ej. Local comercial en Plaza Gómez Morín"
               value={titulo}
               onChange={(e) => setTitulo(e.target.value)}
               className="w-full rounded-lg border border-slate-300 p-2.5 text-sm text-slate-900"
@@ -238,6 +238,7 @@ export default function PanelAdmin({
               <option value="Casa">Casa</option>
               <option value="Departamento">Departamento</option>
               <option value="Terreno">Terreno</option>
+              <option value="Local">Local Comercial</option>
             </select>
           </div>
 
@@ -245,7 +246,7 @@ export default function PanelAdmin({
             <label className="mb-1 block text-xs font-bold text-slate-700">Condición</label>
             <select
               value={condicion}
-              disabled={tipo === 'Terreno'}
+              disabled={tipo === 'Terreno' || tipo === 'Local'}
               onChange={(e) => setCondicion(e.target.value as Propiedad['condicion'])}
               className="w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm text-slate-900 disabled:bg-slate-100"
             >
@@ -329,16 +330,18 @@ export default function PanelAdmin({
                 />
               </div>
 
-              <div>
-                <label className="mb-1 block text-xs font-bold text-slate-700">Habitaciones / Recámaras</label>
-                <input
-                  type="number"
-                  placeholder="Ej. 3"
-                  value={recamaras}
-                  onChange={(e) => setRecamaras(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 p-2.5 text-sm text-slate-900"
-                />
-              </div>
+              {tipo !== 'Local' && (
+                <div>
+                  <label className="mb-1 block text-xs font-bold text-slate-700">Habitaciones / Recámaras</label>
+                  <input
+                    type="number"
+                    placeholder="Ej. 3"
+                    value={recamaras}
+                    onChange={(e) => setRecamaras(e.target.value)}
+                    className="w-full rounded-lg border border-slate-300 p-2.5 text-sm text-slate-900"
+                  />
+                </div>
+              )}
 
               <div>
                 <label className="mb-1 block text-xs font-bold text-slate-700">Baños</label>
@@ -560,4 +563,4 @@ export default function PanelAdmin({
       </div>
     </section>
   );
-}
+ } 

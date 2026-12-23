@@ -1,7 +1,7 @@
 export interface Propiedad {
   id: string;
   titulo: string;
-  tipo: 'Casa' | 'Departamento' | 'Terreno';
+  tipo: 'Casa' | 'Departamento' | 'Terreno' | 'Local';
   condicion: 'Nueva' | 'Usada' | 'Remodelada' | 'N/A';
   zona: string;
   operacion: 'Venta' | 'Renta';
